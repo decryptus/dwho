@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
       - run: python -m pip install '.[textual]'
       - name: Verify installed optional interface outside the checkout
         run: |
@@ -63,6 +65,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
       - run: python -m pip install . '${{ matrix.client }}'
       - name: Verify SET compatibility, stream IDs, retention and wrong-type errors
         env:
@@ -97,6 +101,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
       - run: python -m pip install . dependencies/sonicprobe dependencies/httpdis mock
       - name: Test the installed package outside the checkout
         run: |
@@ -166,6 +172,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
       - run: python -m pip install . dependencies/sonicprobe dependencies/httpdis covenant==0.0.70
       - run: AUTON_PACKAGE=autond python -m pip install ./consumers/auton
       - run: AUTON_PACKAGE=auton python -m pip install ./consumers/auton
@@ -197,6 +205,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
       - run: python -m pip install . dependencies/httpdis sonicprobe==0.3.66 mock
       - name: Verify installed runtime with candidate HTTPdis contexts
         run: |
