@@ -78,6 +78,10 @@ jobs:
       fail-fast: false
       matrix:
         python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        httpdis: ['ce3aac0681f322ebe84a8303d00e1d8bd95f1bea'] # v0.7.2 minimum
+        include:
+          - python: '3.12'
+            httpdis: '6c1c4c7f02275e86e9589d30325e42bb7ef77899' # v0.8.0 stable
     steps:
       - uses: actions/checkout@v7
         with:
@@ -91,13 +95,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: 12dac7e4b68f4b404bdcafad7001dde797496839
+          ref: ${{ matrix.httpdis }}
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install . dependencies/sonicprobe dependencies/httpdis mock
+      - run: python -m pip check
       - name: Test the installed package outside the checkout
         run: |
           cd "$(mktemp -d)"
@@ -123,7 +128,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: 12dac7e4b68f4b404bdcafad7001dde797496839
+          ref: ce3aac0681f322ebe84a8303d00e1d8bd95f1bea
           path: dependencies/httpdis
           persist-credentials: false
       - name: Install and test with the legacy interpreter
@@ -148,7 +153,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: 12dac7e4b68f4b404bdcafad7001dde797496839
+          ref: ce3aac0681f322ebe84a8303d00e1d8bd95f1bea
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -191,7 +196,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: 12dac7e4b68f4b404bdcafad7001dde797496839
+          ref: ce3aac0681f322ebe84a8303d00e1d8bd95f1bea
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/setup-python@v7
