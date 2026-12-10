@@ -242,20 +242,20 @@ Use explicit reviewed queries through the SQL adapter for expression-based queri
 
 Use `dwho.configuration.read_conf` for configuration without process startup,
 and `dwho.runtime.DWhoRuntime` for explicitly owned extension lifecycles.
-See [runtime contexts and compatibility](docs/runtime-contexts.md).
+See [runtime contexts and compatibility](https://github.com/decryptus/dwho/blob/master/docs/runtime-contexts.md).
 
 ## Terminal interfaces
 
-See [shared CLI and ncurses primitives](docs/terminal.md) for the optional terminal
+See [shared CLI and ncurses primitives](https://github.com/decryptus/dwho/blob/master/docs/terminal.md) for the optional terminal
 presentation modules and the CertLord service integration example.
 
-For modern dashboards, the optional [Textual components](docs/textual.md)
+For modern dashboards, the optional [Textual components](https://github.com/decryptus/dwho/blob/master/docs/textual.md)
 provide navigation, searchable tables, details and confirmation dialogs on
 Python 3.9+. Install them with `python -m pip install 'dwho[textual]'`
 (available since 0.3.65; product palettes require 0.3.66+); they do not replace
 existing CLI or curses interfaces.
 
-See [configuration validation](docs/configuration-validation.md) for YAML schema
+See [configuration validation](https://github.com/decryptus/dwho/blob/master/docs/configuration-validation.md) for YAML schema
 coverage and compatibility.
 
 ## Documentation
