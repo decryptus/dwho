@@ -93,7 +93,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/sonicprobe
-          ref: f7db89645927c6e72b598469e9e64e02a1c387b6
+          ref: 841d8fa186e0da26f56542308bebd5ed62227a7a
           path: dependencies/sonicprobe
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/sonicprobe
-          ref: f7db89645927c6e72b598469e9e64e02a1c387b6
+          ref: 841d8fa186e0da26f56542308bebd5ed62227a7a
           path: dependencies/sonicprobe
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -153,7 +153,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/sonicprobe
-          ref: f7db89645927c6e72b598469e9e64e02a1c387b6
+          ref: 841d8fa186e0da26f56542308bebd5ed62227a7a
           path: dependencies/sonicprobe
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -212,7 +212,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
-      - run: python -m pip install . dependencies/httpdis sonicprobe==0.3.66 mock
+      - run: python -m pip install . dependencies/httpdis sonicprobe==0.3.67 mock
       - name: Verify installed runtime with candidate HTTPdis contexts
         run: |
           cd "$(mktemp -d)"
