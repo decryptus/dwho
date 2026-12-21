@@ -158,7 +158,7 @@ man_pages = [
 #  dir menu entry, description, category)
 texinfo_documents = [
     (master_doc, 'dwho', u'dwho Documentation',
-     author, 'dwho', 'One line description of project.',
+     author, 'dwho', 'Shared building blocks for Python services: configuration, plugins, notifications, Redis adapters and filesystem events.',
      'Miscellaneous'),
 ]
 
