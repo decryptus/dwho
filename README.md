@@ -22,8 +22,8 @@ not a standalone daemon or a replacement for every web framework.
 python -m pip install dwho
 ```
 
-The development checkout requires **HTTPdis 0.7.2 or later**. CI exercises
-the minimum and HTTPdis 0.8.0. This source requirement change does not replace
+The development checkout requires **HTTPdis 0.8.1 or later**. CI exercises
+HTTPdis 0.8.1 across maintained interpreters. This source requirement change does not replace
 the metadata of an already published dwho package.
 
 Linux is required for inotify. Dependencies with native code, such as pycurl,
