@@ -1,5 +1,5 @@
 escapejson
-httpdis>=0.7.2
+httpdis>=0.8.1
 Mako
 PyYAML>=3.10
 pyinotify
