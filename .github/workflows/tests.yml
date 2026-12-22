@@ -82,10 +82,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ['3.10', '3.11', '3.12', '3.13', '3.14']
-        httpdis: ['ce3aac0681f322ebe84a8303d00e1d8bd95f1bea'] # v0.7.2 minimum
-        include:
-          - python: '3.12'
-            httpdis: '6c1c4c7f02275e86e9589d30325e42bb7ef77899' # v0.8.0 stable
+        httpdis: ['a838d9d2bafc435bba768f00a8ac8c9a166fecc8'] # v0.8.1 minimum
     steps:
       - uses: actions/checkout@v7
         with:
@@ -134,7 +131,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: ce3aac0681f322ebe84a8303d00e1d8bd95f1bea
+          ref: a838d9d2bafc435bba768f00a8ac8c9a166fecc8
           path: dependencies/httpdis
           persist-credentials: false
       - name: Install and test with the legacy interpreter
@@ -159,7 +156,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: ce3aac0681f322ebe84a8303d00e1d8bd95f1bea
+          ref: a838d9d2bafc435bba768f00a8ac8c9a166fecc8
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -204,7 +201,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: ce3aac0681f322ebe84a8303d00e1d8bd95f1bea
+          ref: a838d9d2bafc435bba768f00a8ac8c9a166fecc8
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/setup-python@v7
