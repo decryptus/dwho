@@ -1,6 +1,6 @@
 # Sessions with pluggable storage
 
-The `dwho.sessions` API is available from the repository development version.
+The `dwho.sessions` API is included in published DWho packages since 0.3.68.
 It does not authenticate passwords or decide permissions. Your application
 verifies the account, creates a session, and resolves its subject on requests.
 Accounts and passwords remain in the application's account repository.
