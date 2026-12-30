@@ -270,6 +270,8 @@ React web and React Native controls. It is available from source for development
 
 ## Python access policy
 
+Available in [DWho 0.3.72](docs/release-0.3.72.md) and later.
+
 Use `dwho.access.grant_sources(directory, account, tenant, resource, allowed)`
 on each request with an authenticated account ID, the requested tenant and
 resource IDs, and an explicit collection of supported right names. IDs are

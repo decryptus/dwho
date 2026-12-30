@@ -9,6 +9,7 @@ Installation, configuration, public APIs and troubleshooting.
    :maxdepth: 1
    :caption: User guide and reference
 
+   release-0.3.72
    release-0.3.71
    release-0.3.70
    release-0.3.69
