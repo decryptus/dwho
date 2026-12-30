@@ -267,3 +267,22 @@ coverage and compatibility.
 The [TypeScript workspace](https://github.com/decryptus/dwho/tree/master/typescript)
 contains account and venue state, scoped notification lookup and optional
 React web and React Native controls. It is available from source for development.
+
+## Python access policy
+
+Use `dwho.access.grant_sources(directory, account, tenant, resource, allowed)`
+on each request with an authenticated account ID, the requested tenant and
+resource IDs, and an explicit collection of supported right names. IDs are
+strings. Supply a trusted snapshot with these tables.
+
+- `tenants`, `organizations` and `resources` are keyed by ID. Each row needs
+  `enabled: true`. The last two also need the enclosing ID in `parent`.
+- Each `groups` row has an organization in `parent`, a parent group ID in
+  `above` (empty at the root), and boolean `enabled` and `inherit` fields.
+  Inheritance admits members of the parent group, and is false at the root.
+- `memberships` maps account subjects such as `u42` to lists of group IDs.
+  `grants` maps each resource ID to subjects and their lists of rights.
+  Use `u42` for account `42` and `gstaff` for group `staff`.
+
+The result maps applicable subjects to their rights. An empty result grants
+nothing. Check account eligibility and any product restrictions separately.
