@@ -6,3 +6,4 @@
 /.gitignore export-ignore
 /tests/ export-ignore
 /textual_tests/ export-ignore
+/typescript/ export-ignore
