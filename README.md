@@ -261,3 +261,9 @@ coverage and compatibility.
 
 - **Users:** installation, configuration, operation and API usage in this README and the user guide.
 - **Contributors:** [architecture, tests and development](https://github.com/decryptus/dwho/blob/master/CONTRIBUTING.md).
+
+## TypeScript
+
+The [TypeScript workspace](https://github.com/decryptus/dwho/tree/master/typescript)
+contains account and venue state, scoped notification lookup and optional
+React web and React Native controls. It is available from source for development.
