@@ -67,3 +67,59 @@ test('push payloads never select a tenant or grant rights',async()=>{
   x.clear();
   await assert.rejects(pending,/stale_context/);
 });
+
+const rows = [b, a].map(({tenant,site}) => ({tenant, site, name:'Main', detail:tenant}));
+
+test('venue choices preserve scope across identical site IDs and never grant access', () => {
+  const session = createAccount('jo', () => {});
+  session.refresh([a,b]);
+  session.select('one','main');
+  const menu = session.venues(rows);
+  const [active, other] = menu.options;
+  assert.equal(active.id, menu.value);
+  assert.equal(active.detail, 'one');
+  assert.deepEqual(menu.resolve(other.id), {account:'jo',tenant:'two',site:'main'});
+  assert.equal(session.active().tenant, 'one');
+  assert.throws(() => menu.resolve('other'), /access_denied/);
+  const filtered = session.venues(rows, (_, detail) => detail === 'two');
+  assert.equal(filtered.value, null);
+  assert.throws(() => filtered.resolve(active.id), /access_denied/);
+  assert.throws(() => session.venues([...rows, rows[0]]), /duplicate_venue/);
+  session.refresh([{...b,rights:[]}]);
+  assert.deepEqual(session.venues(rows).options, []);
+  assert.throws(() => menu.resolve(other.id), /stale_context/);
+  session.clear();
+  assert.throws(() => session.venues(rows), /signed_out/);
+});
+
+test('requests and push lookups share a signal only for the active scope', async () => {
+  const session = createAccount('jo', () => {});
+  session.refresh([a,b]);
+  session.select('one','main');
+  let first;
+  const result = session.run('read', async (_, signal) => {first = signal;});
+  let lookup;
+  const notification = session.notification(push, 'read', async (_, scope, signal) => {
+    lookup = signal;
+    return {...scope, value:123};
+  });
+  session.select('two','main');
+  assert.equal(first, lookup);
+  assert.ok(first.aborted);
+  await assert.rejects(result, /stale_context/);
+  await assert.rejects(notification, /stale_context/);
+  const next = await session.run('read', async (_, signal) => signal);
+  assert.equal(next.aborted, false);
+  session.clear();
+  assert.ok(next.aborted);
+});
+
+test('a synchronous logout on abort wins over an in-progress switch', async () => {
+  const session = createAccount('jo', () => {});
+  session.refresh([a,b]);
+  session.select('one','main');
+  await session.run('read', async (_, signal) => signal.addEventListener('abort', session.clear));
+  assert.throws(() => session.select('two','main'), /stale_context/);
+  assert.equal(session.active(), undefined);
+  assert.throws(() => session.select('one','main'), /signed_out/);
+});

@@ -47,3 +47,44 @@ export function createNativeUI({View,Text,Pressable}: {
 
   return {VenuePicker,Confirmation};
 }
+
+/** Mount while open. The host owns search, translations and the switch decision. */
+export interface VenueDialogProps extends PickerProps {
+  options: readonly {id: string; name: string; detail: string}[];
+  query: string;
+  search: string;
+  current: string;
+  empty: string;
+  close: string;
+  onQuery: (query: string) => void;
+  onClose: () => void;
+}
+
+export function createNativeVenueDialog({Modal, ScrollView, TextInput, View, Text, Pressable}: {
+  Modal: ElementType; ScrollView: ElementType; TextInput: ElementType;
+  View: ElementType; Text: ElementType; Pressable: ElementType;
+}) {
+  return function VenueDialog(props: VenueDialogProps) {
+    const {label, query, search, options, disabled, onClose, onQuery, onChange} = props;
+    const dismiss = () => { if (!disabled) onClose(); };
+    return h(Modal, {visible:true, onRequestClose:dismiss, presentationStyle:'pageSheet'},
+      h(ScrollView, {keyboardShouldPersistTaps:'handled', contentInsetAdjustmentBehavior:'automatic',
+        automaticallyAdjustKeyboardInsets:true, contentContainerStyle:{padding:16},
+        accessibilityViewIsModal:true, onAccessibilityEscape:dismiss},
+        h(View, {style:{flexDirection:'row', justifyContent:'space-between', alignItems:'center'}},
+          h(Text, {accessibilityRole:'header', style:MESSAGE}, label),
+          h(Pressable, {accessibilityLabel:props.close, accessibilityRole:'button', style:TARGET,
+            disabled, onPress:disabled ? undefined : onClose}, h(Text, null, '×'))),
+        h(TextInput, {value:query, placeholder:search, accessibilityLabel:search,
+          style:TARGET, editable:!disabled, onChangeText:disabled ? undefined : onQuery}),
+        options.length ? options.map(({id, name, detail}) => {
+          const selected = id === props.value;
+          const locked = !!disabled || selected || !id;
+          return h(Pressable, {key:id, style:TARGET, accessibilityRole:'button',
+            accessibilityState:{selected, disabled:locked}, disabled:locked,
+            onPress:locked ? undefined : () => onChange(id)},
+            h(Text, {style:MESSAGE}, name), h(Text, {style:MESSAGE}, detail),
+            selected && h(Text, {style:MESSAGE}, props.current));
+        }) : h(Text, {accessibilityLiveRegion:'polite'}, props.empty)));
+  };
+}
