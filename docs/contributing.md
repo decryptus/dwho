@@ -23,8 +23,7 @@ compatibility matrix and `.github/workflows/pypi.yml` for release gates.
 Session contracts are covered by `tests/test_sessions.py`; the existing Redis
 integration discovery also covers actual expiry, conditional creation and
 cross-manager revocation. Session code must stay independent of HTTP and account
-models. This additive development change does not bump a published package;
-consumers needing it before the next release must pin the reviewed commit.
+models. The session API has been published since DWho 0.3.68.
 
 To release, update `VERSION`, `RELEASE` and both version fields in `setup.yml`
 together, then merge the tested PR. The publication workflow validates the package,
