@@ -1,0 +1,19 @@
+{
+  "name": "dwho-typescript",
+  "private": true,
+  "workspaces": [
+    "core",
+    "ui",
+    "ui-native"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "@types/react": "19.1.10"
+  }
+}

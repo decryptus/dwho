@@ -22,9 +22,8 @@ not a standalone daemon or a replacement for every web framework.
 python -m pip install dwho
 ```
 
-The development checkout requires **HTTPdis 0.8.1 or later**. CI exercises
-HTTPdis 0.8.1 across maintained interpreters. This source requirement change does not replace
-the metadata of an already published dwho package.
+DWho 0.3.71 and later require **HTTPdis 0.8.1 or later** and **Sonicprobe 0.3.68
+or later**. CI exercises HTTPdis 0.8.1 across maintained interpreters.
 
 Linux is required for inotify. Dependencies with native code, such as pycurl,
 may need a compiler and libcurl development headers when wheels are unavailable.
@@ -262,3 +261,30 @@ coverage and compatibility.
 
 - **Users:** installation, configuration, operation and API usage in this README and the user guide.
 - **Contributors:** [architecture, tests and development](https://github.com/decryptus/dwho/blob/master/CONTRIBUTING.md).
+
+## TypeScript
+
+The [TypeScript workspace](https://github.com/decryptus/dwho/tree/master/typescript)
+contains account and venue state, scoped notification lookup and optional
+React web and React Native controls. It is available from source for development.
+
+## Python access policy
+
+Available in [DWho 0.3.72](docs/release-0.3.72.md) and later.
+
+Use `dwho.access.grant_sources(directory, account, tenant, resource, allowed)`
+on each request with an authenticated account ID, the requested tenant and
+resource IDs, and an explicit collection of supported right names. IDs are
+strings. Supply a trusted snapshot with these tables.
+
+- `tenants`, `organizations` and `resources` are keyed by ID. Each row needs
+  `enabled: true`. The last two also need the enclosing ID in `parent`.
+- Each `groups` row has an organization in `parent`, a parent group ID in
+  `above` (empty at the root), and boolean `enabled` and `inherit` fields.
+  Inheritance admits members of the parent group, and is false at the root.
+- `memberships` maps account subjects such as `u42` to lists of group IDs.
+  `grants` maps each resource ID to subjects and their lists of rights.
+  Use `u42` for account `42` and `gstaff` for group `staff`.
+
+The result maps applicable subjects to their rights. An empty result grants
+nothing. Check account eligibility and any product restrictions separately.

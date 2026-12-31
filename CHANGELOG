@@ -1,3 +1,18 @@
+python-dwho (0.3.72) unstable; urgency=medium
+
+  * Resolve direct and inherited group grants for an authenticated
+    account within the requested tenant and organization.
+
+ -- Adrien Delle Cave <pypi@doowan.net>  Wed, 30 Dec 2026 14:26:00 +0100
+
+python-dwho (0.3.71) unstable; urgency=medium
+
+  * Require Sonicprobe 0.3.68 and HTTPdis 0.8.1 or later.
+  * Raise pycryptodome and requests minimums to patched releases.
+  * Ship only build and runtime files in the source distribution.
+
+ -- Adrien Delle Cave <pypi@doowan.net>  Mon, 28 Dec 2026 12:00:00 +0100
+
 python-dwho (0.3.70) unstable; urgency=medium
 
   * Require Sonicprobe 0.3.66 for missing outgoing Date and Message-ID headers.

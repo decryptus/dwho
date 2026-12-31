@@ -63,3 +63,11 @@ of immediate propagation. Repository delivery must still record affected consume
 and any remaining publication work. Shared-library cycles must not generate an
 endless series of releases: batch dependency updates and retain the existing
 release/deployment authorization and qualification gates. Never rewrite a release.
+
+## Access policy
+
+Keep `dwho.access` independent of request, storage and UI objects. Exercise
+the complete ancestry even for a direct group member. Disabled, cross-organization,
+cyclic and over-depth chains must never supply grants. The default depth is
+16 groups including the target. Run `tests/test_access_policy.py` through
+unittest discovery and verify consumer-specific restrictions separately.
