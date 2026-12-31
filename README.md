@@ -23,7 +23,7 @@ python -m pip install dwho
 ```
 
 DWho 0.3.71 and later require **HTTPdis 0.8.1 or later** and **Sonicprobe 0.3.68
-or later**. CI exercises HTTPdis 0.8.1 across maintained interpreters.
+or later**. The development checkout requires HTTPdis 0.8.2 and Sonicprobe 0.3.69. Its CI exercises HTTPdis 0.8.2 across maintained interpreters.
 
 Linux is required for inotify. Dependencies with native code, such as pycurl,
 may need a compiler and libcurl development headers when wheels are unavailable.

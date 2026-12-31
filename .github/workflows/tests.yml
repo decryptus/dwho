@@ -82,7 +82,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ['3.10', '3.11', '3.12', '3.13', '3.14']
-        httpdis: ['a838d9d2bafc435bba768f00a8ac8c9a166fecc8'] # v0.8.1 minimum
+        httpdis: ['f37023ee6d3b7c855b3398f434951abc6ee7e266'] # v0.8.2 minimum
     steps:
       - uses: actions/checkout@v7
         with:
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/sonicprobe
-          ref: d61714fce2c3c5319dad0cdbc1758e27da5c0b3a
+          ref: d14f126b952a33856c7caec8dd2b3f4cce3b7fb7
           path: dependencies/sonicprobe
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -125,13 +125,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/sonicprobe
-          ref: d61714fce2c3c5319dad0cdbc1758e27da5c0b3a
+          ref: d14f126b952a33856c7caec8dd2b3f4cce3b7fb7
           path: dependencies/sonicprobe
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: a838d9d2bafc435bba768f00a8ac8c9a166fecc8
+          ref: f37023ee6d3b7c855b3398f434951abc6ee7e266
           path: dependencies/httpdis
           persist-credentials: false
       - name: Install and test with the legacy interpreter
@@ -150,13 +150,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/sonicprobe
-          ref: d61714fce2c3c5319dad0cdbc1758e27da5c0b3a
+          ref: d14f126b952a33856c7caec8dd2b3f4cce3b7fb7
           path: dependencies/sonicprobe
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: a838d9d2bafc435bba768f00a8ac8c9a166fecc8
+          ref: f37023ee6d3b7c855b3398f434951abc6ee7e266
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/checkout@v7
@@ -201,7 +201,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: decryptus/httpdis
-          ref: a838d9d2bafc435bba768f00a8ac8c9a166fecc8
+          ref: f37023ee6d3b7c855b3398f434951abc6ee7e266
           path: dependencies/httpdis
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -209,7 +209,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements.txt
-      - run: python -m pip install . dependencies/httpdis sonicprobe==0.3.68 mock
+      - run: python -m pip install . dependencies/httpdis sonicprobe==0.3.69 mock
       - name: Verify installed runtime with candidate HTTPdis contexts
         run: |
           cd "$(mktemp -d)"
